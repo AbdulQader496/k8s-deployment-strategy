@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web
+      color: green
+  template:
+    metadata:
+      labels:
+        app: web
+        color: green
+    spec:
+      containers:
+        - name: web
+          image: aq496/zero-downtime-app:v2
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
